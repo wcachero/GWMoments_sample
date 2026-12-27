@@ -63,6 +63,19 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
     });
   }
 
+  if (!env.DB) {
+    if (method === 'GET' && path === '/api/hashtag-posts') {
+      return withCors(request, json({ posts: [] }));
+    }
+    if (method === 'GET' && path === '/api/guests/search') {
+      return withCors(request, json({ guests: [] }));
+    }
+    return withCors(
+      request,
+      json({ error: 'RSVP database is not configured yet for this deployment.' }, 503),
+    );
+  }
+
   await ensureSchema(env);
 
   const limited = await enforceRateLimit(env, request, rateLimitKind(path, method));

@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "randewedding",
-  "account_id": "cd51d707580603d721829378ec5c022e",
+  "name": "gwmoments-sample",
+  "account_id": "5dd090d5dd64581d038fe7efbb4dab9b",
   "compatibility_date": "2026-09-11",
   "main": "worker/index.ts",
   "observability": {
@@ -13,14 +13,16 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "randewedding-rsvp",
-      "database_id": "4f2253b1-3fd5-417f-b83b-6293bbc8656e",
-      "migrations_dir": "migrations"
-    }
-  ],
+  // To enable RSVP & Admin persistence on this Cloudflare account, create a D1 database
+  // (`npx wrangler d1 create gwmoments-sample-rsvp`) and uncomment below with its database_id:
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "gwmoments-sample-rsvp",
+  //     "database_id": "<your-d1-database-id>",
+  //     "migrations_dir": "migrations"
+  //   }
+  // ],
   "ratelimits": [
     {
       "name": "RATE_LIMIT_PUBLIC",

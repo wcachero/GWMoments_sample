@@ -48,9 +48,50 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    const assetResponse = await env.ASSETS.fetch(request);
+    return rewriteOpenGraphUrls(request, assetResponse, url);
   },
 } satisfies ExportedHandler<Env>;
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+async function rewriteOpenGraphUrls(
+  request: Request,
+  response: Response,
+  url: URL,
+): Promise<Response> {
+  const contentType = response.headers.get('content-type') || '';
+  if (request.method === 'HEAD' || !contentType.toLowerCase().includes('text/html')) {
+    return response;
+  }
+
+  const origin = url.origin;
+  const canonicalPath = url.pathname === '/index.html' ? '/' : url.pathname;
+  const canonicalUrl = escapeHtmlAttr(`${origin}${canonicalPath}${url.search}`);
+  const ogImageUrl = escapeHtmlAttr(`${origin}/images/og-invite.jpg?v=20271018b`);
+
+  const html = (await response.text())
+    .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/i, `$1${canonicalUrl}$2`)
+    .replace(/(<meta\s+property="og:image"\s+content=")[^"]*(")/i, `$1${ogImageUrl}$2`)
+    .replace(/(<meta\s+property="og:image:secure_url"\s+content=")[^"]*(")/i, `$1${ogImageUrl}$2`)
+    .replace(/(<meta\s+name="twitter:image"\s+content=")[^"]*(")/i, `$1${ogImageUrl}$2`);
+
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('etag');
+  return new Response(html, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 
 async function handleApi(request: Request, env: Env, url: URL): Promise<Response> {
   const path = url.pathname.replace(/\/+$/, '') || '/';

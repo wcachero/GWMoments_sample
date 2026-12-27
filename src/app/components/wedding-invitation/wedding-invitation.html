@@ -1,0 +1,1113 @@
+<!-- Sticky navigation -->
+<nav class="nav"
+     [class.nav--open]="menuOpen()"
+     [class.nav--hidden]="navHidden() || overlayOpen()"
+     [attr.aria-hidden]="navHidden() || overlayOpen() ? true : null">
+  <a class="nav__brand" href="#top" (click)="goToSection('top', $event)">
+    <span class="nav__monogram" aria-hidden="true">
+      <span class="nav__monogram-mark">
+        <span class="nav__initial">E</span>
+        <span class="nav__amp">&amp;</span>
+        <span class="nav__initial">R</span>
+      </span>
+      <span class="nav__date">{{ wedding.dateShort }}</span>
+    </span>
+    <span class="visually-hidden">{{ wedding.groom }} &amp; {{ wedding.bride }} — {{ wedding.dateShort }}</span>
+  </a>
+
+  <button type="button" class="nav__toggle" [attr.aria-expanded]="menuOpen()"
+          aria-label="Toggle menu" (click)="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav__links">
+    <li><a href="#details" (click)="goToSection('details', $event)" [class.is-active]="activeSection() === 'details'" [attr.aria-current]="activeSection() === 'details' ? 'true' : null">Details</a></li>
+    <li><a href="#venue" (click)="goToSection('venue', $event)" [class.is-active]="activeSection() === 'venue'" [attr.aria-current]="activeSection() === 'venue' ? 'true' : null">Venue</a></li>
+    <li><a href="#attire" (click)="goToSection('attire', $event)" [class.is-active]="activeSection() === 'attire'" [attr.aria-current]="activeSection() === 'attire' ? 'true' : null">Attire</a></li>
+    <li><a href="#entourage" (click)="goToSection('entourage', $event)" [class.is-active]="activeSection() === 'entourage'" [attr.aria-current]="activeSection() === 'entourage' ? 'true' : null">Entourage</a></li>
+    <li><a href="#moments" (click)="goToSection('moments', $event)" [class.is-active]="activeSection() === 'moments'" [attr.aria-current]="activeSection() === 'moments' ? 'true' : null">Moments</a></li>
+    <li><a href="#gifts" (click)="goToSection('gifts', $event)" [class.is-active]="activeSection() === 'gifts'" [attr.aria-current]="activeSection() === 'gifts' ? 'true' : null">Gifts</a></li>
+    <li><a href="#rsvp" (click)="goToSection('rsvp', $event)" [class.is-active]="activeSection() === 'rsvp'" [attr.aria-current]="activeSection() === 'rsvp' ? 'true' : null">RSVP</a></li>
+    <li>
+      <button
+        type="button"
+        class="nav__download"
+        (click)="downloadFromMenu()"
+        [disabled]="inviteDownloading()"
+        [attr.aria-label]="inviteDownloading() ? 'Preparing invitation' : 'Download Invitation'"
+        data-tooltip="Download Invitation">
+        <svg class="nav__download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1Zm-7 14a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z" />
+        </svg>
+        <span class="nav__download-text">
+          {{ inviteDownloading() ? 'Preparing…' : 'Download Invitation' }}
+        </span>
+      </button>
+    </li>
+  </ul>
+  <span class="nav__progress" [style.transform]="'scaleX(' + scrollProgress() + ')'" aria-hidden="true"></span>
+</nav>
+
+<article class="invite" id="top">
+  <!-- Parallax hero -->
+  <header class="hero">
+    <div class="hero__bg" [appParallax]="0.24">
+      <picture>
+        @if (wedding.heroPhotoWebp) {
+          <source type="image/webp" [srcset]="wedding.heroPhotoWebp" />
+        }
+        <img
+          class="hero__photo"
+          [src]="wedding.heroPhoto"
+          alt=""
+          decoding="async"
+          fetchpriority="high" />
+      </picture>
+    </div>
+    <div class="hero__scrim"></div>
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Together with their families</p>
+    <div class="hero__content">
+      <h1 class="hero__names">
+        <span class="hero__name hero__name--groom"><span class="hero__name-in">{{ wedding.groom }}</span></span>
+        <span class="hero__amp"><span class="hero__name-in">&amp;</span></span>
+        <span class="hero__name hero__name--bride"><span class="hero__name-in">{{ wedding.bride }}</span></span>
+      </h1>
+    </div>
+    <div class="hero__when">
+      <span class="hero__rule" aria-hidden="true"></span>
+      <p class="hero__date">{{ wedding.dateShort }}</p>
+      <p class="hero__place">The Wedding</p>
+      <span class="hero__rule" aria-hidden="true"></span>
+    </div>
+    <a class="hero__scroll" href="#details" aria-label="Scroll to details">
+      <span></span>
+    </a>
+  </header>
+
+  <!-- Intro / date -->
+  <section class="section intro" id="details">
+    <div class="intro__florals" aria-hidden="true">
+      <span class="intro__floral intro__floral--left" [appParallax]="0.12">
+        <span class="intro__floral-img" style="background-image: url('images/floral-border.png')"></span>
+      </span>
+      <span class="intro__floral intro__floral--right" [appParallax]="0.12">
+        <span class="intro__floral-img" style="background-image: url('images/floral-border.png')"></span>
+      </span>
+    </div>
+    <div class="container">
+      <p class="script-accent" appReveal>Dear {{ guestName() || 'Family & Friends' }}</p>
+      <p class="intro__lead" [appReveal]="80">We are getting married, and we would be honored to have you with us as we begin our forever.</p>
+      <div class="datebar" [appReveal]="160">
+        <div class="datebar__cell">
+          <span class="datebar__big">
+            <span class="datebar__month-full">{{ wedding.dateLong.month }}</span>
+            <span class="datebar__month-abbr">{{ wedding.dateLong.monthShort }}</span>
+          </span>
+          <span class="datebar__small">{{ wedding.dateLong.year }}</span>
+        </div>
+        <div class="datebar__cell datebar__cell--day">
+          <span class="datebar__day">{{ wedding.dateLong.day }}</span>
+          <span class="datebar__small">{{ wedding.dateLong.weekday }}</span>
+        </div>
+        <div class="datebar__cell">
+          <span class="datebar__big">{{ wedding.ceremony.time }}</span>
+          <span class="datebar__small">{{ wedding.ceremonyTime }}</span>
+        </div>
+      </div>
+
+      <p class="intro__weather" [appReveal]="200">{{ wedding.weather }}</p>
+
+      <button type="button" class="btn intro__calendar" (click)="openCal()" [appReveal]="220">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" d="M7 3v3M17 3v3M4 8h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1ZM12 12v4M10 14h4"/>
+        </svg>
+        Add to Calendar
+      </button>
+    </div>
+  </section>
+
+  <!-- Countdown -->
+  <section class="section countdown">
+    <div class="container">
+      @let cd = countdown();
+      <img class="countdown__rings" src="images/wedding-rings.png" alt="" appReveal />
+      <p class="countdown__status" [class.countdown__status--live]="cd.isLive" role="status" appReveal>
+        @if (cd.isLive) {
+          <span class="countdown__status-dot" aria-hidden="true"></span>
+        }
+        <span>{{ cd.statusBadge }}</span>
+      </p>
+      <p class="script-accent" appReveal>{{ cd.heading }}</p>
+      @if (cd.showTimer) {
+        <ol class="countdown__line" [class.countdown__line--compact]="!cd.showDays" appReveal>
+          @if (cd.showDays) {
+            <li>
+              @for (n of [cd.days]; track n) {
+                <span class="countdown__num countdown__num--tick">{{ pad(n) }}</span>
+              }
+              <span class="countdown__unit">{{ cd.days === 1 ? 'Day' : 'Days' }}</span>
+            </li>
+          }
+          <li>
+            @for (n of [cd.hours]; track n) {
+              <span class="countdown__num countdown__num--tick">{{ pad(n) }}</span>
+            }
+            <span class="countdown__unit">{{ cd.hours === 1 ? 'Hour' : 'Hours' }}</span>
+          </li>
+          <li>
+            @for (n of [cd.minutes]; track n) {
+              <span class="countdown__num countdown__num--tick">{{ pad(n) }}</span>
+            }
+            <span class="countdown__unit">{{ cd.minutes === 1 ? 'Minute' : 'Minutes' }}</span>
+          </li>
+          <li>
+            @for (n of [cd.seconds]; track n) {
+              <span class="countdown__num countdown__num--tick">{{ pad(n) }}</span>
+            }
+            <span class="countdown__unit">{{ cd.seconds === 1 ? 'Second' : 'Seconds' }}</span>
+          </li>
+        </ol>
+        <p class="countdown__sub" appReveal>{{ cd.subtitle }}</p>
+      } @else {
+        <div class="countdown__after" appReveal>
+          <p class="countdown__sub">{{ cd.subtitle }}</p>
+          <img class="countdown__after-photo" [src]="wedding.saveTheDatePhoto" alt="" />
+          @if (cd.afterTitle) {
+            <p class="countdown__phase-title">{{ cd.afterTitle }}</p>
+          }
+          @if (cd.afterLead) {
+            <p class="countdown__after-lead">{{ cd.afterLead }}</p>
+          }
+          @if (cd.afterCtaLabel && cd.afterCtaSection) {
+            <a
+              class="btn"
+              [href]="'#' + cd.afterCtaSection"
+              (click)="goToSection(cd.afterCtaSection, $event)">
+              {{ cd.afterCtaLabel }}
+            </a>
+          }
+          <p class="countdown__after-tag">{{ wedding.hashtags[0] }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Venues -->
+  <section class="venue" id="venue">
+    <div class="venue__heading">
+      <p class="section__label">Where we gather</p>
+      <h2 class="section__title">The Celebration</h2>
+    </div>
+
+    <article class="place place--ceremony">
+      <div class="place__bg" [appParallax]="0.22">
+        <img class="place__photo place__photo--ceremony" [src]="ceremony.photo" alt="" />
+      </div>
+      <div class="place__scrim"></div>
+      <div class="place__frame" aria-hidden="true"></div>
+      <div class="place__content" appReveal>
+        <p class="place__kicker">{{ ceremony.kicker }}</p>
+        <h3 class="place__name place__name--long">{{ ceremony.venue }}</h3>
+        <p class="place__time">{{ ceremony.time }}</p>
+        <p class="place__meta">{{ ceremony.address }}</p>
+        <div class="place__actions">
+          <button type="button" class="btn" (click)="openMap(ceremony)">View Map</button>
+          <a class="btn btn--ghost" [href]="ceremony.mapLink" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="place place--reception">
+      <div class="place__card">
+        <div class="place__media">
+          <div class="place__bg" [appParallax]="0.2">
+            <img class="place__photo place__photo--reception" [src]="reception.photo" alt="" />
+          </div>
+          <div class="place__scrim"></div>
+        </div>
+        <div class="place__content" appReveal>
+          <p class="place__kicker">{{ reception.kicker }}</p>
+          <h3 class="place__name">{{ reception.venue }}</h3>
+          <p class="place__time">{{ reception.time }}</p>
+          <p class="place__meta">{{ reception.address }}</p>
+          <div class="place__actions">
+            <button type="button" class="btn" (click)="openMap(reception)">View Map</button>
+            <a class="btn btn--ghost" [href]="reception.mapLink" target="_blank" rel="noopener">Google Maps</a>
+          </div>
+        </div>
+        <div class="place__frame" aria-hidden="true"></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section day" id="day">
+    <div class="container">
+      <p class="section__label" appReveal>From the first hour</p>
+      <h2 class="section__title" [appReveal]="60">How the Day Unfolds</h2>
+
+      <ol class="day__timeline">
+        @for (beat of wedding.schedule; track beat.title; let i = $index) {
+          <li [appReveal]="120 + i * 140">
+            <span class="day__time">{{ beat.time }}</span>
+            <h3 class="day__name">{{ beat.title }}</h3>
+            <p class="day__detail">{{ beat.detail }}</p>
+          </li>
+        }
+      </ol>
+
+      <p class="section__label day__travel-label" [appReveal]="80">Getting there</p>
+      <div class="day__travel">
+        @for (place of [ceremony, reception]; track place.venue; let i = $index) {
+          <article class="day__card" [appReveal]="140 + i * 180">
+            <p class="day__card-kicker">{{ place.kicker }}</p>
+            <h3 class="day__card-title">{{ place.venue }}</h3>
+            <p class="day__card-line"><span>Landmark</span>{{ place.landmark }}</p>
+            <p class="day__card-line"><span>Parking</span>{{ place.parking }}</p>
+            <div class="day__card-actions">
+              <button type="button" class="btn" (click)="openMap(place)">View Map</button>
+              <a class="btn btn--ghost" [href]="place.mapLink" target="_blank" rel="noopener">Google Maps</a>
+            </div>
+          </article>
+        }
+      </div>
+
+      <p class="day__gifts" appReveal>{{ wedding.gifts }}</p>
+    </div>
+  </section>
+
+  <div class="divider" appReveal aria-hidden="true"></div>
+
+  <!-- Dress code -->
+  <section class="section attire" id="attire">
+    <div class="container">
+      <p class="section__label" appReveal>Dress Code</p>
+      <h2 class="section__title" [appReveal]="60">{{ wedding.dressCode.title }}</h2>
+      <p class="attire__note" appReveal>{{ wedding.dressCode.note }}</p>
+
+      <ul class="swatches" appReveal>
+        @for (s of wedding.dressCode.swatches; track s.name; let i = $index) {
+          <li class="swatch" [appReveal]="i * 90">
+            <span class="swatch__chip" [style.background]="s.color"></span>
+            <span class="swatch__name">
+              @for (word of s.name.split(' '); track $index) {
+                <span class="swatch__word">{{ word }}</span>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+
+      <div class="attire__groups">
+        @for (row of wedding.dressCode.rows; track row.title) {
+          <figure class="attire__group" appReveal>
+            <p class="attire__kicker">{{ row.kicker }}</p>
+            <figcaption class="attire__caption">{{ row.title }}</figcaption>
+            <div class="attire__row">
+              @for (side of row.sides; track side.image) {
+                <button type="button" class="attire__card"
+                        (click)="openLightbox(side.image)"
+                        [attr.aria-label]="'Enlarge ' + row.title + ' ' + side.label + ' attire'">
+                  <span class="attire__side">{{ side.label }}</span>
+                  <img class="attire__image" [src]="side.image"
+                       [alt]="row.title + ' — ' + side.label + ' attire'" loading="lazy" />
+                </button>
+              }
+            </div>
+          </figure>
+        }
+
+        <figure class="attire__group" appReveal>
+          <figcaption class="attire__caption">Sponsors</figcaption>
+          <div class="attire__sponsors">
+            @for (look of wedding.dressCode.sponsors; track look.image) {
+              <button type="button" class="attire__card"
+                      (click)="openLightbox(look.image)"
+                      [attr.aria-label]="'Enlarge ' + look.title + ' sponsors attire'">
+                <span class="attire__side">{{ look.title }}</span>
+                <img class="attire__image" [src]="look.image"
+                     [alt]="look.title + ' sponsors attire'" loading="lazy" />
+              </button>
+            }
+          </div>
+        </figure>
+      </div>
+
+      <div class="attire__party">
+        @for (look of wedding.dressCode.party; track look.image) {
+          <figure class="attire__look" [class.attire__look--wide]="look.wide" appReveal>
+            <figcaption class="attire__caption">{{ look.title }}</figcaption>
+            <button type="button" class="attire__card"
+                    (click)="openLightbox(look.image)"
+                    [attr.aria-label]="'Enlarge ' + look.title + ' attire'">
+              <img class="attire__image" [src]="look.image" [alt]="look.title + ' attire'" loading="lazy" />
+            </button>
+            @if (look.referenceUrl) {
+              <p class="attire__ref">
+                <a
+                  class="attire__ref-link"
+                  [href]="look.referenceUrl"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  {{ look.referenceLabel || 'View dress reference' }}
+                </a>
+                <span class="attire__ref-note">Suggested look for guidance</span>
+              </p>
+            }
+          </figure>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" appReveal aria-hidden="true"></div>
+
+  <!-- Entourage -->
+  <section class="section entourage" id="entourage">
+    <div class="container">
+      <p class="section__label" appReveal>With grateful hearts</p>
+      <h2 class="section__title" [appReveal]="60">The Entourage</h2>
+
+      <div class="court">
+        <div class="court__split" [appReveal]="100">
+          <div class="court__col">
+            <p class="court__role">Parents of the Groom</p>
+            @for (name of wedding.entourage.parentsOfGroom; track name) {
+              <p class="court__name">{{ name }}</p>
+            }
+          </div>
+          <div class="court__col">
+            <p class="court__role">Parents of the Bride</p>
+            @for (name of wedding.entourage.parentsOfBride; track name) {
+              <p class="court__name">{{ name }}</p>
+            }
+          </div>
+        </div>
+
+        <h3 class="court__banner" [appReveal]="140">Principal Sponsors</h3>
+        <ul class="court__couples">
+          @for (pair of wedding.entourage.principalSponsors; track pair.gentlemen; let i = $index) {
+            <li [appReveal]="180 + i * 110">
+              <span>{{ pair.gentlemen }}</span>
+              <span>{{ pair.ladies }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="court__split court__split--honor" [appReveal]="160">
+          <div class="court__col">
+            <p class="court__role">Best Man</p>
+            <p class="court__name">{{ wedding.entourage.bestMan }}</p>
+          </div>
+          <div class="court__col">
+            <p class="court__role">Maid of Honor</p>
+            <p class="court__name">{{ wedding.entourage.maidOfHonor }}</p>
+          </div>
+        </div>
+
+        <h3 class="court__banner" [appReveal]="120">Secondary Sponsors</h3>
+        <ul class="court__couples court__couples--rites">
+          @for (s of wedding.entourage.secondarySponsors; track s.role; let i = $index) {
+            <li [appReveal]="140 + i * 120">
+              <p class="court__role">{{ s.role }}</p>
+              <span>{{ s.primary.left }}</span>
+              <span>{{ s.primary.right }}</span>
+              @if (s.secondary; as second) {
+                <span>{{ second.left }}</span>
+                <span>{{ second.right }}</span>
+              }
+            </li>
+          }
+        </ul>
+
+        @if (wedding.entourage.bridalParty.length) {
+          <h3 class="court__banner" [appReveal]="120">Groomsman &amp; Bridesmaid</h3>
+          <ul class="court__couples">
+            @for (pair of wedding.entourage.bridalParty; track pair.groomsman; let i = $index) {
+              <li [appReveal]="160 + i * 110">
+                <span>{{ pair.groomsman }}</span>
+                <span>{{ pair.bridesmaid }}</span>
+              </li>
+            }
+          </ul>
+        }
+
+        <h3 class="court__banner" [appReveal]="120">Bearers</h3>
+        <div class="court__roles">
+          @for (b of wedding.entourage.bearers; track b.role; let i = $index) {
+            <div class="court__col" [appReveal]="160 + i * 120">
+              <p class="court__role">{{ b.role }}</p>
+              <p class="court__name">{{ b.name }}</p>
+            </div>
+          }
+        </div>
+
+        @if (wedding.entourage.flowerGirls.length) {
+          <h3 class="court__banner" [appReveal]="120">Flower Girls</h3>
+          <div class="court__roles">
+            @for (name of wedding.entourage.flowerGirls; track name; let i = $index) {
+              <div class="court__col" [appReveal]="160 + i * 120">
+                <p class="court__name">{{ name }}</p>
+              </div>
+            }
+          </div>
+        }
+
+        <div class="court__split court__split--little" [appReveal]="160">
+          <div class="court__col">
+            <p class="court__role">Little Groom</p>
+            <p class="court__name">{{ wedding.entourage.littleGroom }}</p>
+          </div>
+          <div class="court__col">
+            <p class="court__role">Little Bride</p>
+            <p class="court__name">{{ wedding.entourage.littleBride }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Second portrait hero -->
+  <section class="save" aria-label="Edward and Rowie">
+    <div class="save__bg" [appParallax]="0.26">
+      <img class="save__photo" [src]="wedding.saveTheDatePhoto" alt="" />
+    </div>
+    <div class="save__scrim"></div>
+    <div class="save__frame" aria-hidden="true"></div>
+    <div class="save__content" [appReveal]="120">
+      <p class="save__who">{{ wedding.groom }} &amp; {{ wedding.bride }}</p>
+      <p class="save__script">Together</p>
+      <span class="save__rule" aria-hidden="true"></span>
+      <p class="save__full">{{ wedding.dateLong.month }} {{ wedding.dateLong.day }}, {{ wedding.dateLong.year }}</p>
+      <p class="save__time">{{ wedding.ceremony.time }}</p>
+    </div>
+  </section>
+
+  <!-- Moments -->
+  <section class="section gallery" id="moments">
+    <div class="container">
+      <p class="section__label" appReveal>A glimpse of our story</p>
+      <h2 class="section__title" [appReveal]="60">Our Moments</h2>
+
+      <div class="gallery__tiles" appReveal>
+        @for (photo of gallerySlides(); track photo; let i = $index) {
+          <button type="button"
+                  class="gallery__tile"
+                  [class.gallery__tile--loading]="!galleryImageReady(photo)"
+                  [attr.data-tile]="(i % 8) + 1"
+                  [attr.aria-busy]="!galleryImageReady(photo)"
+                  (click)="openGalleryPhoto(photo)">
+            <span class="gallery__skeleton" aria-hidden="true"></span>
+            <img [src]="photo"
+                 alt="Edward and Rowelyn"
+                 loading="lazy"
+                 decoding="async"
+                 [class.gallery__img--ready]="galleryImageReady(photo)"
+                 [style.object-position]="galleryObjectPosition(photo)"
+                 [style.transform-origin]="galleryObjectPosition(photo)"
+                 (load)="onGalleryImageLoad(photo, $event)"
+                 (error)="onGalleryImageError(photo)" />
+          </button>
+        }
+      </div>
+
+      <div class="gallery__actions">
+        @if (galleryHasMore()) {
+          <button type="button" class="btn gallery__more" (click)="expandGallery()">
+            See more
+          </button>
+        }
+        @if (galleryCanCollapse()) {
+          <button type="button" class="btn gallery__more gallery__more--ghost" (click)="collapseGallery()">
+            Show less
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="section gifts" id="gifts">
+    <div class="container">
+      <p class="section__label" appReveal>With gratitude</p>
+      <h2 class="section__title" [appReveal]="60">Monetary Gift</h2>
+      <img
+        class="gifts__box"
+        src="images/gift-box.png"
+        alt=""
+        aria-hidden="true"
+        appReveal />
+      <p class="gifts__note" appReveal>{{ wedding.monetaryGift.note }}</p>
+
+      <div class="gifts__grid" appReveal>
+        <article class="gifts__card gifts__card--qr">
+          <p class="gifts__card-kicker">Scan to send</p>
+          <button
+            type="button"
+            class="gifts__qr-open"
+            (click)="openGiftQr()"
+            aria-label="Enlarge GCash QR">
+            <div class="gifts__qr">
+              <img
+                class="gifts__qr-code"
+                [src]="wedding.monetaryGift.qrImage"
+                alt="GCash QR code for Rowelyn Cachero" />
+            </div>
+            <p class="gifts__gcash">
+              <span class="gifts__gcash-label">GCash</span>
+              <span class="gifts__gcash-name">{{ wedding.monetaryGift.gcashName }}</span>
+              <span class="gifts__qr-hint">Tap to enlarge</span>
+            </p>
+          </button>
+          <button
+            type="button"
+            class="btn gifts__download"
+            (click)="downloadGiftQr()"
+            [disabled]="giftQrDownloading()">
+            {{ giftQrDownloading() ? 'Preparing…' : 'Download QR' }}
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" appReveal aria-hidden="true"></div>
+
+  <section class="section rsvp" id="rsvp">
+    <div class="container">
+      <p class="script-accent" appReveal>R S V P</p>
+      <p class="rsvp__lead" [appReveal]="80">{{ wedding.rsvp.note }}</p>
+      <p class="rsvp__adults" [appReveal]="90">{{ wedding.rsvp.adultsOnlyNote }}</p>
+      @if (!rsvpDeadlinePassed()) {
+        <p class="rsvp__deadline" [appReveal]="100">
+          <span class="rsvp__deadline-label">Kindly reply on or before</span>
+          <span class="rsvp__deadline-date">{{ wedding.rsvp.deadline }}</span>
+        </p>
+      }
+
+      <div class="rsvp__form" appReveal>
+        <div class="rsvp__frame">
+          <div class="rsvp__frame-edge" aria-hidden="true"></div>
+          <div class="rsvp__panel">
+            @if (rsvpSent()) {
+              <div class="rsvp__done" role="status">
+                <p class="rsvp__done-kicker">Reply noted</p>
+                <p class="rsvp__done-name">Thank you, {{ rsvpSelectedName() }}</p>
+                @if (rsvpAttend() === 'yes') {
+                  <p class="rsvp__done-line">We joyfully await your presence.</p>
+                } @else {
+                  <p class="rsvp__done-line">We will miss you, and we are grateful you let us know.</p>
+                }
+                <button type="button" class="btn btn--ghost" (click)="resetRsvp()">Edit reply</button>
+              </div>
+            } @else {
+              <form class="rsvp__card" (submit)="submitRsvp($event)">
+                <div class="rsvp__field rsvp__field--search">
+                  <label class="rsvp__label" for="rsvp-name">Your name</label>
+                  <input
+                    id="rsvp-name"
+                    class="rsvp__input"
+                    type="text"
+                    name="name"
+                    autocomplete="off"
+                    enterkeyhint="search"
+                    inputmode="text"
+                    maxlength="80"
+                    placeholder="Start typing your name"
+                    [value]="rsvpQuery()"
+                    [attr.readonly]="rsvpSelectedId() ? true : null"
+                    (input)="onRsvpQuery($event)"
+                    (focus)="!rsvpSelectedId() && rsvpSuggestOpen.set(true)"
+                  />
+                  @if (rsvpSearching()) {
+                    <p class="rsvp__search-status">Searching…</p>
+                  }
+                  @if (rsvpSuggestOpen() && rsvpHits().length && !rsvpSelectedId()) {
+                    <ul class="rsvp__suggest" role="listbox">
+                      @for (hit of rsvpHits(); track hit.id) {
+                        <li>
+                          <button
+                            type="button"
+                            class="rsvp__suggest-item"
+                            (mousedown)="selectRsvpGuest(hit, $event)"
+                            (click)="selectRsvpGuest(hit, $event)">
+                            <span class="rsvp__suggest-name">{{ hit.name }}</span>
+                            <span class="rsvp__suggest-meta">
+                              @if (hit.responded) {
+                                Already replied
+                              } @else if (hit.companionCount > 0) {
+                                +{{ hit.companionCount }} companion{{ hit.companionCount === 1 ? '' : 's' }}
+                              } @else {
+                                Guest only
+                              }
+                            </span>
+                          </button>
+                        </li>
+                      }
+                    </ul>
+                  } @else if (rsvpSuggestOpen() && rsvpQuery().trim().length >= 1 && !rsvpSearching() && !rsvpSelectedId()) {
+                    <p class="rsvp__search-status">No matching guest found. Please use the name on your invitation.</p>
+                  }
+                </div>
+
+                <p class="rsvp__named">{{ wedding.rsvp.namedGuestsNote }}</p>
+
+                @if (rsvpSelectedId(); as guestId) {
+                  <div class="rsvp__reply" id="rsvp-reply">
+                  <p class="rsvp__selected">
+                    Responding as <strong>{{ rsvpSelectedName() }}</strong>
+                    <button type="button" class="rsvp__change" (click)="clearRsvpSelection()">Change</button>
+                  </p>
+
+                  <fieldset class="rsvp__field">
+                    <legend class="rsvp__label">Will you attend?</legend>
+                    <div class="rsvp__choices">
+                      <button
+                        type="button"
+                        class="rsvp__choice"
+                        [class.rsvp__choice--on]="rsvpAttend() === 'yes'"
+                        (click)="setRsvpAttend('yes')">
+                        Joyfully accept
+                      </button>
+                      <button
+                        type="button"
+                        class="rsvp__choice"
+                        [class.rsvp__choice--on]="rsvpAttend() === 'no'"
+                        (click)="setRsvpAttend('no')">
+                        Regretfully decline
+                      </button>
+                    </div>
+                  </fieldset>
+
+                  @if (rsvpCompanionSlots().length) {
+                    <fieldset class="rsvp__field">
+                      <legend class="rsvp__label">Companion name{{ rsvpCompanionSlots().length === 1 ? '' : 's' }} (optional)</legend>
+                      @for (slot of rsvpCompanionSlots(); track $index) {
+                        <input
+                          class="rsvp__input rsvp__input--companion"
+                          type="text"
+                          maxlength="120"
+                          [placeholder]="'Companion ' + ($index + 1)"
+                          [value]="slot"
+                          (input)="onCompanionName($index, $event)"
+                        />
+                      }
+                    </fieldset>
+                  }
+
+                  <label class="rsvp__field">
+                    <span class="rsvp__label">Short message (optional)</span>
+                    <textarea
+                      class="rsvp__input rsvp__note"
+                      name="message"
+                      maxlength="500"
+                      rows="3"
+                      placeholder="A note for the couple"
+                      [value]="rsvpMessage()"
+                      (input)="onRsvpMessage($event)"
+                    ></textarea>
+                  </label>
+
+                  @if (rsvpError()) {
+                    <p class="rsvp__error">{{ rsvpError() }}</p>
+                  }
+
+                  <button
+                    type="submit"
+                    class="btn rsvp__submit"
+                    [disabled]="!rsvpAttend() || rsvpSubmitting()">
+                    {{ rsvpSubmitting() ? 'Sending…' : 'Send RSVP' }}
+                  </button>
+                  </div>
+                }
+              </form>
+            }
+          </div>
+        </div>
+      </div>
+
+      <p class="rsvp__or" appReveal>— or —</p>
+      <p class="rsvp__assist" appReveal>Need assistance? You may contact us on Messenger</p>
+      <div class="rsvp__contacts" appReveal>
+        @for (c of wedding.rsvp.contacts; track c.name) {
+          <a
+            class="rsvp__contact"
+            [href]="c.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="'Message ' + c.name + ' on Messenger'">
+            <span class="rsvp__contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+                <path
+                  fill="currentColor"
+                  d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17V22l2.88-1.58c1.22.34 2.52.52 3.98.52 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm.98 13.05-2.54-2.7-4.96 2.7 5.46-5.8 2.6 2.7 4.9-2.7-5.46 5.8Z" />
+              </svg>
+            </span>
+            <span class="rsvp__contact-name">{{ c.name }}</span>
+          </a>
+        }
+      </div>
+
+      <p class="rsvp__reserved" appReveal>
+        @if (reservedSeats(); as seats) {
+          Your invitation holds {{ seats }} reserved {{ seats === 1 ? 'seat' : 'seats' }}.
+        } @else {
+          {{ wedding.rsvp.reservedNote }}
+        }
+      </p>
+      <p class="rsvp__thanks" appReveal>
+        Thank you for your kind understanding
+        <span class="rsvp__heart" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+            <path fill="currentColor" d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Share the invitation: QR code + share link -->
+  <section class="section share">
+    <div class="container">
+      <p class="section__label" appReveal>Spread the joy</p>
+      <h2 class="section__title" [appReveal]="60">Share Our Invitation</h2>
+      <div class="share__tags" appReveal>
+        <p class="share__tags-label">Share your photos with</p>
+        <p class="share__tag-primary">{{ wedding.hashtags[0] }}</p>
+        <button
+          type="button"
+          class="share__tag"
+          (click)="copyHashtag(wedding.hashtags[0])"
+          [attr.aria-label]="'Copy ' + wedding.hashtags[0]">
+          {{ hashtagCopied() === wedding.hashtags[0] ? 'Copied' : 'Copy hashtag' }}
+        </button>
+      </div>
+
+      <app-hashtag-feed [hashtags]="wedding.hashtags" appReveal />
+
+      <div class="share__grid" appReveal>
+        <!-- QR column -->
+        <button type="button" class="share__card" (click)="openQr()"
+                aria-label="Show the QR code for this invitation">
+          <span class="share__qr">
+            @if (qrDataUrl(); as qr) {
+              <img class="share__qr-code" [src]="qr" alt="QR code linking to this invitation" />
+            } @else {
+              <span class="share__qr-skeleton"></span>
+            }
+          </span>
+          <span class="share__card-title">Scan QR Code</span>
+          <span class="share__card-hint">Tap to enlarge</span>
+        </button>
+
+        <!-- Share column -->
+        <button type="button" class="share__card" (click)="openShare()"
+                aria-label="Share this invitation">
+          <span class="share__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40">
+              <path fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    d="M18 8a3 3 0 1 0-2.83-4M18 8a3 3 0 0 1-2.83-2M18 8l-9 4m9 8a3 3 0 1 0-2.83-4M18 20a3 3 0 0 1-2.83-2M18 20l-9-4M9 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"/>
+            </svg>
+          </span>
+          <span class="share__card-title">Share Link</span>
+          <span class="share__card-hint">{{ shareHint() }}</span>
+        </button>
+      </div>
+
+      <div class="share__download" appReveal>
+        <p class="share__download-label">Download Invitation</p>
+        <p class="share__download-hint">Save our wedding invitation (PDF)</p>
+        <button
+          type="button"
+          class="btn share__download-btn"
+          (click)="downloadInvitationImage()"
+          [disabled]="inviteDownloading()">
+          {{ inviteDownloading() ? 'Preparing…' : 'Download Invitation (PDF)' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Triggers the RSVP deadline notice when the guest reaches the bottom -->
+  <div class="invite__end" aria-hidden="true"></div>
+</article>
+
+<!-- Invitation save preview — fallback when Messenger / in-app browsers block downloads -->
+@if (invitePreviewUrl(); as preview) {
+  <div class="invite-preview" (click)="closeInvitePreview()" role="dialog" aria-modal="true"
+       aria-labelledby="invite-preview-title">
+    <div class="invite-preview__card" (click)="$event.stopPropagation()">
+      <button type="button" class="invite-preview__close" aria-label="Close"
+              (click)="closeInvitePreview()">&times;</button>
+      <h3 class="invite-preview__title" id="invite-preview-title">
+        {{ invitePreviewIsPdf() ? 'Save invitation (PDF)' : 'Save image' }}
+      </h3>
+      <p class="invite-preview__hint">
+        @if (invitePreviewIsPdf()) {
+          @if (invitePreviewIsMessenger()) {
+            Tap <strong>Save / Share PDF</strong> or <strong>Download PDF</strong>.
+            If Messenger blocks it, tap <strong>Open in Chrome</strong> to download directly.
+          } @else {
+            Tap <strong>Download PDF</strong> or <strong>Save / Share PDF</strong> below.
+          }
+        } @else if (invitePreviewIsMessenger()) {
+          Tap <strong>Save image</strong> and choose Photos, Gallery, or Drive.
+          If Messenger blocks it, tap <strong>Open in Chrome</strong> and save once there.
+        } @else {
+          Press and hold the image to Save Image, or tap Save image below.
+        }
+      </p>
+      @if (inviteSaveBlocked()) {
+        <p class="invite-preview__hint">
+          This app blocked the save. Open in Chrome, then tap {{ invitePreviewIsPdf() ? 'Download PDF' : 'Save image' }}.
+        </p>
+      }
+      <div class="invite-preview__frame">
+        @if (invitePreviewIsPdf()) {
+          <div class="invite-preview__pdf">
+            <p class="invite-preview__pdf-kicker">3-Page 5R Physical Invitation</p>
+            <p class="invite-preview__pdf-names">{{ wedding.groom }} &amp; {{ wedding.bride }}</p>
+            <p class="invite-preview__pdf-meta">Cover &middot; Wedding Details &middot; The Entourage</p>
+            <span class="invite-preview__pdf-badge">PDF Document</span>
+          </div>
+        } @else {
+          <img class="invite-preview__img" [src]="preview" alt="Wedding invitation card" />
+        }
+      </div>
+      <div class="invite-preview__actions">
+        <button type="button" class="btn invite-preview__share" (click)="saveInvitePreview()">
+          {{ invitePreviewIsPdf() ? 'Save / Share PDF' : 'Save image' }}
+        </button>
+        <a
+          class="btn invite-preview__download"
+          [href]="invitePreviewIsPdf() ? preview : (invitePreviewBlobUrl() || preview)"
+          [attr.download]="invitePreviewFilename()"
+          target="_blank"
+          rel="noopener">
+          {{ invitePreviewIsPdf() ? 'Download PDF' : 'Download' }}
+        </a>
+        @if (invitePreviewIsMessenger()) {
+          <button type="button" class="btn invite-preview__download" (click)="openSaveInChrome()">
+            Open in Chrome
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+@if (chromeSaveKind(); as kind) {
+  <div class="invite-preview" role="dialog" aria-modal="true" aria-labelledby="chrome-save-title">
+    <div class="invite-preview__card">
+      <h3 class="invite-preview__title" id="chrome-save-title">
+        {{ kind === 'qr' ? 'Save QR code' : 'Download invitation (PDF)' }}
+      </h3>
+      <p class="invite-preview__hint">
+        {{ kind === 'qr' ? 'Tap below to save the image to your phone.' : 'Tap below to download the 3-page invitation PDF.' }}
+      </p>
+      <button
+        type="button"
+        class="btn invite-preview__share"
+        (click)="confirmChromeSave()"
+        [disabled]="!chromeSaveReady()">
+        {{ chromeSaveReady() ? (kind === 'qr' ? 'Save image' : 'Download PDF') : 'Preparing…' }}
+      </button>
+    </div>
+  </div>
+}
+
+<!-- RSVP reserved-seats warning (after Send RSVP) -->
+@if (rsvpWarningOpen()) {
+  <div class="rsvp-notice" (click)="dismissRsvpWarning()" role="dialog" aria-modal="true"
+       aria-labelledby="rsvp-warning-title">
+    <div class="rsvp-notice__card" (click)="$event.stopPropagation()">
+      <button type="button" class="rsvp-notice__close" aria-label="Close"
+              (click)="dismissRsvpWarning()" [disabled]="rsvpSubmitting()">&times;</button>
+      <p class="rsvp-notice__kicker">Kind reminder</p>
+      <h3 class="rsvp-notice__title" id="rsvp-warning-title">Confirmed guests only</h3>
+      <p class="rsvp-notice__body">{{ wedding.rsvp.submitWarning }}</p>
+      <div class="rsvp-notice__actions">
+        <button type="button" class="btn btn--ghost rsvp-notice__secondary"
+                (click)="dismissRsvpWarning()" [disabled]="rsvpSubmitting()">
+          Go back
+        </button>
+        <button type="button" class="btn rsvp-notice__cta"
+                (click)="confirmRsvpWarning()" [disabled]="rsvpSubmitting()">
+          {{ rsvpSubmitting() ? 'Sending…' : 'Confirm &amp; send RSVP' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- RSVP deadline notice (shows once after scrolling to the bottom while before due date) -->
+@if (rsvpDeadlineOpen() && !rsvpDeadlinePassed()) {
+  <div class="rsvp-notice" (click)="dismissRsvpDeadline()" role="dialog" aria-modal="true"
+       aria-labelledby="rsvp-notice-title">
+    <div class="rsvp-notice__card" (click)="$event.stopPropagation()">
+      <button type="button" class="rsvp-notice__close" aria-label="Close"
+              (click)="dismissRsvpDeadline()">&times;</button>
+      <p class="rsvp-notice__kicker">Kind reminder</p>
+      <h3 class="rsvp-notice__title" id="rsvp-notice-title">RSVP Deadline</h3>
+      <p class="rsvp-notice__date">{{ wedding.rsvp.deadline }}</p>
+      <p class="rsvp-notice__body">
+        Please confirm your attendance on or before this date so we can reserve your seat with care.
+      </p>
+      <a class="btn rsvp-notice__cta" href="#rsvp" (click)="goToRsvpFromNotice($event)">
+        Go to RSVP
+      </a>
+    </div>
+  </div>
+}
+
+<!-- Share chooser -->
+@if (shareOpen()) {
+  <div class="cal-modal" (click)="closeShare()">
+    <div class="cal-modal__card" (click)="$event.stopPropagation()">
+      <button type="button" class="cal-modal__close" aria-label="Close" (click)="closeShare()">&times;</button>
+      <p class="cal-modal__title">Share Invitation</p>
+      <button type="button" class="btn cal-modal__opt" (click)="copyShareLink()">
+        {{ copied() ? 'Link Copied!' : 'Copy Link' }}
+      </button>
+      <a class="btn cal-modal__opt cal-modal__opt--ghost" [href]="messengerShareUrl()" rel="noopener" (click)="pickShare()">
+        Share on Messenger
+      </a>
+      <a class="btn cal-modal__opt cal-modal__opt--ghost" [href]="waShareUrl()" target="_blank" rel="noopener" (click)="pickShare()">
+        Share on WhatsApp
+      </a>
+      @if (canNativeShare()) {
+        <button type="button" class="btn cal-modal__opt cal-modal__opt--ghost" (click)="shareSite()">
+          More apps&hellip;
+        </button>
+      }
+      <p class="cal-modal__url">{{ shareUrl() }}</p>
+    </div>
+  </div>
+}
+
+<!-- Add-to-calendar chooser -->
+@if (calOpen()) {
+  <div class="cal-modal" (click)="closeCal()">
+    <div class="cal-modal__card" (click)="$event.stopPropagation()">
+      <button type="button" class="cal-modal__close" aria-label="Close" (click)="closeCal()">&times;</button>
+      <p class="cal-modal__title">Add to Calendar</p>
+      <a class="btn cal-modal__opt" [href]="googleCalUrl" target="_blank" rel="noopener" (click)="pickCal()">
+        Google Calendar
+      </a>
+      <a class="btn cal-modal__opt cal-modal__opt--ghost" href="wedding.ics" rel="noopener" (click)="pickCal()">
+        Apple Calendar (.ics)
+      </a>
+      <p class="cal-modal__hint">
+        <strong>Google Calendar</strong> works in one tap.<br>
+        For <strong>Apple Calendar</strong> on iPhone: if it opens as text,
+        press &amp; hold the button and choose &ldquo;Add to Calendar&rdquo;
+        (or open this page in Safari).
+      </p>
+    </div>
+  </div>
+}
+
+<!-- Map modal -->
+@if (activeMap(); as map) {
+  <div class="map-modal" (click)="closeMap()">
+    <div class="map-modal__card" (click)="$event.stopPropagation()">
+      <button type="button" class="map-modal__close" aria-label="Close" (click)="closeMap()">&times;</button>
+      <h3 class="map-modal__title">{{ map.name }}</h3>
+      <div class="map-modal__frame">
+        <iframe [src]="map.embed" [title]="map.name + ' map'"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="map-modal__actions">
+        <a class="btn" [href]="map.link" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- QR modal -->
+@if (qrOpen()) {
+  <div class="qr-modal" (click)="closeQr()">
+    <div class="qr-modal__card" (click)="$event.stopPropagation()">
+      <button type="button" class="qr-modal__close" aria-label="Close" (click)="closeQr()">&times;</button>
+      <p class="qr-modal__names">{{ wedding.groom }} &amp; {{ wedding.bride }}</p>
+      <div class="qr-modal__qr">
+        @if (qrDataUrl(); as qr) {
+          <img class="qr-modal__code" [src]="qr" alt="QR code linking to this invitation" />
+        }
+      </div>
+      <p class="qr-modal__hint">Scan to open this invitation</p>
+      <p class="qr-modal__url">{{ shareUrl() }}</p>
+      <button
+        type="button"
+        class="btn qr-modal__download"
+        (click)="downloadQr()"
+        [disabled]="!qrDataUrl() || qrDownloading()">
+        {{ qrDownloading() ? 'Preparing…' : 'Save / Share QR' }}
+      </button>
+    </div>
+  </div>
+}
+
+<!-- GCash QR enlarge -->
+@if (giftQrOpen()) {
+  <div class="qr-modal qr-modal--gift" (click)="closeGiftQr()">
+    <div class="qr-modal__card" (click)="$event.stopPropagation()">
+      <button type="button" class="qr-modal__close" aria-label="Close" (click)="closeGiftQr()">&times;</button>
+      <p class="qr-modal__names">GCash</p>
+      <div class="qr-modal__qr">
+        <img
+          class="qr-modal__code"
+          [src]="wedding.monetaryGift.qrImage"
+          alt="Enlarged GCash QR code for Rowelyn Cachero" />
+      </div>
+      <p class="qr-modal__hint">{{ wedding.monetaryGift.gcashName }}</p>
+      <button
+        type="button"
+        class="btn qr-modal__download"
+        (click)="downloadGiftQr()"
+        [disabled]="giftQrDownloading()">
+        {{ giftQrDownloading() ? 'Preparing…' : 'Download QR' }}
+      </button>
+    </div>
+  </div>
+}
+
+<!-- Lightbox -->
+@if (lightboxPhoto(); as photo) {
+  <div class="lightbox"
+       [class.lightbox--attire]="photo.includes('images/attire/')"
+       (click)="onLightboxBackdropClick()"
+       (pointerdown)="onPointerDown($event)"
+       (pointerup)="onLightboxPointerUp($event)">
+    <button type="button" class="lightbox__close" aria-label="Close photo"
+            (click)="$event.stopPropagation(); closeLightbox()">&times;</button>
+    @if (lightboxCanBrowse()) {
+      <button type="button" class="lightbox__nav lightbox__nav--prev"
+              aria-label="Previous photo"
+              (click)="$event.stopPropagation(); lightboxPrev()">
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button type="button" class="lightbox__nav lightbox__nav--next"
+              aria-label="Next photo"
+              (click)="$event.stopPropagation(); lightboxNext()">
+        <span aria-hidden="true">›</span>
+      </button>
+    }
+    <div class="lightbox__stage" (click)="$event.stopPropagation()">
+      <img class="lightbox__img"
+           [class.lightbox__img--zoomed]="lightboxZoom() > 1"
+           [src]="photo"
+           alt="Engagement photo enlarged"
+           [style.transform]="lightboxImageTransform()"
+           (click)="onLightboxImageTap($event)"
+           (pointerdown)="onLightboxImagePointerDown($event)"
+           (pointermove)="onLightboxImagePointerMove($event)"
+           (pointerup)="onLightboxImagePointerUp($event)"
+           (pointercancel)="onLightboxImagePointerUp($event)" />
+    </div>
+  </div>
+}

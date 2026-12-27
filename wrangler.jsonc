@@ -13,16 +13,14 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  // To enable RSVP & Admin persistence on this Cloudflare account, create a D1 database
-  // (`npx wrangler d1 create gwmoments-sample-rsvp`) and uncomment below with its database_id:
-  // "d1_databases": [
-  //   {
-  //     "binding": "DB",
-  //     "database_name": "gwmoments-sample-rsvp",
-  //     "database_id": "<your-d1-database-id>",
-  //     "migrations_dir": "migrations"
-  //   }
-  // ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gwmoments-sample-rsvp",
+      "database_id": "e53907e3-9b4c-4f7b-a07d-5bd8ae74f2c3",
+      "migrations_dir": "migrations"
+    }
+  ],
   "ratelimits": [
     {
       "name": "RATE_LIMIT_PUBLIC",

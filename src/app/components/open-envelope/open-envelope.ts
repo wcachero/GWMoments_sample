@@ -7,6 +7,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { WEDDING } from '../../data/wedding';
 
 /**
  * Stage 2 — the opened envelope with the letter peeking out.
@@ -49,9 +50,9 @@ import {
             <rect x="126" y="86" width="268" height="270" rx="6" fill="#fbfaf6"
                   stroke="#e8d5a0" stroke-width="1" />
             <text text-anchor="middle" font-family="'Great Vibes', cursive" fill="#0e3d32">
-              <tspan x="260" y="138" font-size="32">Edward</tspan>
+              <tspan x="260" y="138" font-size="32">{{ groom }}</tspan>
               <tspan x="260" y="168" font-size="22" fill="#c9a227">&amp;</tspan>
-              <tspan x="260" y="202" font-size="32">Rowelyn</tspan>
+              <tspan x="260" y="202" font-size="32">{{ bride }}</tspan>
             </text>
           </g>
 
@@ -68,6 +69,8 @@ import {
 export class OpenEnvelope {
   private readonly destroyRef = inject(DestroyRef);
 
+  protected readonly groom = WEDDING.groom;
+  protected readonly bride = WEDDING.bride;
   readonly read = output<void>();
   protected readonly revealing = signal(false);
 

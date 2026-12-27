@@ -13,8 +13,8 @@ const SAMPLE_POSTS: HashtagPostRecord[] = [
     postType: 'reel',
     authorName: 'Official Photographer',
     caption: 'Prenup teaser reel',
-    hashtag: '#EDWARDmazingDayWithROWIE',
-    dateAdded: '2026-12-05T00:10:00.000Z',
+    hashtag: '#GABfoundHisCAMILLE',
+    dateAdded: '2027-10-18T06:10:00.000Z',
   },
 ];
 
@@ -56,9 +56,9 @@ describe('HashtagFeed', () => {
       a.getAttribute('href'),
     );
     expect(links).toEqual([
-      'https://www.facebook.com/hashtag/EDWARDmazingDayWithROWIE',
-      'https://www.instagram.com/explore/tags/edwardmazingdaywithrowie/',
-      'https://www.tiktok.com/tag/edwardmazingdaywithrowie',
+      'https://www.facebook.com/hashtag/GABfoundHisCAMILLE',
+      'https://www.instagram.com/explore/tags/gabfoundhiscamille/',
+      'https://www.tiktok.com/tag/gabfoundhiscamille',
     ]);
 
     expect(el.textContent).toContain('Official Photographer');

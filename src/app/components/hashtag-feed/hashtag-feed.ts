@@ -12,10 +12,11 @@ import {
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { AudioService } from '../../services/audio';
+import { WEDDING } from '../../data/wedding';
 import { HashtagPostRecord, RsvpApi } from '../../services/rsvp-api';
 
 /**
- * Displays live hashtag exploration links (#EDWARDmazingDayWithROWIE on Facebook,
+ * Displays live hashtag exploration links (#GABfoundHisCAMILLE on Facebook,
  * Instagram, and TikTok) alongside curated related posts added via the admin panel.
  * Embedded Facebook videos/reels automatically pause the invitation music on play.
  */
@@ -183,14 +184,14 @@ export class HashtagFeed implements OnInit {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly audio = inject(AudioService);
 
-  readonly hashtags = input<readonly string[]>(['#EDWARDmazingDayWithROWIE']);
+  readonly hashtags = input<readonly string[]>(WEDDING.hashtags);
 
   protected readonly loading = signal(true);
   protected readonly posts = signal<HashtagPostRecord[]>([]);
   protected readonly activeVideoId = signal<number | null>(null);
 
   protected readonly primaryHashtag = computed(
-    () => this.hashtags()[0] || '#EDWARDmazingDayWithROWIE',
+    () => this.hashtags()[0] || WEDDING.hashtags[0],
   );
 
   private readonly cleanTag = computed(() =>

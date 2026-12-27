@@ -1,7 +1,7 @@
 <div class="admin">
   <header class="admin__header">
     <div class="admin__brand">
-      <p class="admin__kicker">Edward &amp; Rowie</p>
+      <p class="admin__kicker">{{ wedding.groom }} &amp; {{ wedding.bride }}</p>
       <div class="admin__title-row">
         <h1 class="admin__title">Wedding Admin</h1>
         @if (username(); as user) {
@@ -1432,7 +1432,7 @@
         <div>
           <p class="modal__kicker">Official Hashtag Wall</p>
           <div class="history-head__title-row">
-            <h2 class="modal__title">#EDWARDmazingDayWithROWIE Posts</h2>
+            <h2 class="modal__title">{{ wedding.hashtags[0] }} Posts</h2>
             <span class="update-count-badge">
               {{ hashtagPosts().length }} {{ hashtagPosts().length === 1 ? 'post' : 'posts' }}
             </span>
@@ -1542,7 +1542,7 @@
           <div class="history-empty">
             <p class="history-empty__title">No curated hashtag posts yet</p>
             <p class="history-empty__sub">
-              Paste any public Facebook post, photo, reel, video, or social link tagged with #EDWARDmazingDayWithROWIE above to display it live on the wedding invitation.
+              Paste any public Facebook post, photo, reel, video, or social link tagged with {{ wedding.hashtags[0] }} above to display it live on the wedding invitation.
             </p>
           </div>
         }

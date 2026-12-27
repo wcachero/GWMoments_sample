@@ -6,9 +6,9 @@
   <a class="nav__brand" href="#top" (click)="goToSection('top', $event)">
     <span class="nav__monogram" aria-hidden="true">
       <span class="nav__monogram-mark">
-        <span class="nav__initial">E</span>
+        <span class="nav__initial">{{ wedding.groom[0] }}</span>
         <span class="nav__amp">&amp;</span>
-        <span class="nav__initial">R</span>
+        <span class="nav__initial">{{ wedding.bride[0] }}</span>
       </span>
       <span class="nav__date">{{ wedding.dateShort }}</span>
     </span>
@@ -424,7 +424,9 @@
         </ul>
 
         @if (wedding.entourage.bridalParty.length) {
-          <h3 class="court__banner" [appReveal]="120">Groomsman &amp; Bridesmaid</h3>
+          <h3 class="court__banner" [appReveal]="120">
+            {{ wedding.entourage.bridalParty.length === 1 ? 'Groomsman & Bridesmaid' : 'Groomsmen & Bridesmaids' }}
+          </h3>
           <ul class="court__couples">
             @for (pair of wedding.entourage.bridalParty; track pair.groomsman; let i = $index) {
               <li [appReveal]="160 + i * 110">
@@ -471,7 +473,7 @@
   </section>
 
   <!-- Second portrait hero -->
-  <section class="save" aria-label="Edward and Rowie">
+  <section class="save" [attr.aria-label]="wedding.groom + ' and ' + wedding.bride">
     <div class="save__bg" [appParallax]="0.26">
       <img class="save__photo" [src]="wedding.saveTheDatePhoto" alt="" />
     </div>
@@ -502,7 +504,7 @@
                   (click)="openGalleryPhoto(photo)">
             <span class="gallery__skeleton" aria-hidden="true"></span>
             <img [src]="photo"
-                 alt="Edward and Rowelyn"
+                 [alt]="wedding.groom + ' and ' + wedding.bride"
                  loading="lazy"
                  decoding="async"
                  [class.gallery__img--ready]="galleryImageReady(photo)"
@@ -554,7 +556,7 @@
               <img
                 class="gifts__qr-code"
                 [src]="wedding.monetaryGift.qrImage"
-                alt="GCash QR code for Rowelyn Cachero" />
+                [alt]="'GCash QR code for ' + wedding.monetaryGift.gcashName" />
             </div>
             <p class="gifts__gcash">
               <span class="gifts__gcash-label">GCash</span>
@@ -1062,7 +1064,7 @@
         <img
           class="qr-modal__code"
           [src]="wedding.monetaryGift.qrImage"
-          alt="Enlarged GCash QR code for Rowelyn Cachero" />
+          [alt]="'Enlarged GCash QR code for ' + wedding.monetaryGift.gcashName" />
       </div>
       <p class="qr-modal__hint">{{ wedding.monetaryGift.gcashName }}</p>
       <button

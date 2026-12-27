@@ -4,13 +4,13 @@ PRODID:-//GW Moments//Wedding//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:20261205-edward-rowie@gwmoments
-DTSTAMP:20261028T000000Z
-DTSTART:20261205T020000Z
-DTEND:20261205T070000Z
-SUMMARY:Edward & Rowie Wedding
-LOCATION:Nuestra Señora delos Remedios Parish, Brgy. Del Remedio, San Pablo City
-DESCRIPTION:Celebrate the wedding of Edward & Rowie. Ceremony at 10:00 AM.
+UID:20271018-gabriel-camille@gwmoments
+DTSTAMP:20261227T000000Z
+DTSTART:20271018T060000Z
+DTEND:20271018T110000Z
+SUMMARY:Gabriel & Camille Wedding
+LOCATION:Our Lady of Lourdes Parish Church, Aguinaldo Hwy, Brgy. Silang Junction North, Tagaytay City, Cavite
+DESCRIPTION:Celebrate the wedding of Gabriel & Camille in Tagaytay. Ceremony at 2:00 PM, followed by reception at Villa Ibarra Tagaytay.
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT

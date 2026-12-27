@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { WEDDING } from '../../data/wedding';
 import {
   GuestRecord,
   HashtagPostRecord,
@@ -118,6 +119,8 @@ export class Admin implements OnInit {
   protected readonly confirmDialog = signal<ConfirmDialogState | null>(null);
   protected readonly confirmBusy = signal(false);
 
+  protected readonly wedding = WEDDING;
+
   // Hashtag posts manager modal state
   protected readonly postsModalOpen = signal(false);
   protected readonly postsLoading = signal(false);
@@ -127,7 +130,7 @@ export class Admin implements OnInit {
   protected readonly postUrlInput = signal('');
   protected readonly postAuthorInput = signal('');
   protected readonly postCaptionInput = signal('');
-  protected readonly postHashtagInput = signal('#EDWARDmazingDayWithROWIE');
+  protected readonly postHashtagInput = signal(WEDDING.hashtags[0]);
   protected readonly deletingPostId = signal<number | null>(null);
 
   protected readonly formPartySize = computed(
@@ -783,7 +786,7 @@ export class Admin implements OnInit {
         postUrl,
         authorName: this.postAuthorInput().trim() || undefined,
         caption: this.postCaptionInput().trim() || undefined,
-        hashtag: this.postHashtagInput().trim() || '#EDWARDmazingDayWithROWIE',
+        hashtag: this.postHashtagInput().trim() || WEDDING.hashtags[0],
       })
       .subscribe({
         next: (res) => {

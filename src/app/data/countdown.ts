@@ -39,19 +39,19 @@ export function isRsvpDeadlinePassed(nowMs: number, deadlineIso: string): boolea
 /**
  * Computes the live countdown and editorial status for the wedding invitation.
  * All phase boundaries are anchored to the ISO timestamp's date & timezone offset
- * (e.g. `2026-12-05T10:00:00+08:00`) so guests worldwide see accurate Philippine Time phases.
+ * (e.g. `2027-10-18T14:00:00+08:00`) so guests worldwide see accurate Philippine Time phases.
  */
 export function computeWeddingCountdown(nowMs: number, dateIso: string): WeddingCountdown {
   const ceremonyStartMs = Date.parse(dateIso);
   const match = /^(\d{4}-\d{2}-\d{2})T.*([+-]\d{2}:\d{2}|Z)$/.exec(dateIso);
   const weddingDayStartMs = match
     ? Date.parse(`${match[1]}T00:00:00${match[2]}`)
-    : ceremonyStartMs - 10 * HOUR_MS;
+    : ceremonyStartMs - 14 * HOUR_MS;
 
   const tomorrowStartMs = weddingDayStartMs - DAY_MS;
-  const seatingStartMs = ceremonyStartMs - 30 * MINUTE_MS; // 9:30 AM
-  const receptionStartMs = ceremonyStartMs + 90 * MINUTE_MS; // 11:30 AM
-  const marriedStartMs = ceremonyStartMs + 7 * HOUR_MS; // 5:00 PM
+  const seatingStartMs = ceremonyStartMs - 30 * MINUTE_MS; // 1:30 PM
+  const receptionStartMs = ceremonyStartMs + 90 * MINUTE_MS; // 3:30 PM
+  const marriedStartMs = ceremonyStartMs + 7 * HOUR_MS; // 9:00 PM
 
   const diff = ceremonyStartMs - nowMs;
 
@@ -67,7 +67,7 @@ export function computeWeddingCountdown(nowMs: number, dateIso: string): Wedding
         phase: 'seating',
         statusBadge: 'This Is the Day · Now Seating',
         heading: 'Almost Time',
-        subtitle: 'Guests are now being seated · Holy Mass begins at 10:00 AM',
+        subtitle: 'Guests are now being seated · Holy Mass begins at 2:00 PM',
         showTimer: true,
         showDays: false,
         isLive: true,
@@ -84,7 +84,7 @@ export function computeWeddingCountdown(nowMs: number, dateIso: string): Wedding
         phase: 'wedding_day',
         statusBadge: 'This Is the Day',
         heading: 'Until we say I do',
-        subtitle: 'Ceremony begins at 10:00 AM · Guests seated by 9:30 AM',
+        subtitle: 'Ceremony begins at 2:00 PM · Guests seated by 1:30 PM',
         showTimer: true,
         showDays: false,
         isLive: true,
@@ -101,7 +101,7 @@ export function computeWeddingCountdown(nowMs: number, dateIso: string): Wedding
         phase: 'tomorrow',
         statusBadge: 'Tomorrow Is the Day',
         heading: 'Until we say I do',
-        subtitle: 'Ceremony begins tomorrow at 10:00 AM',
+        subtitle: 'Ceremony begins tomorrow at 2:00 PM',
         showTimer: true,
         showDays: days > 0,
         isLive: false,
@@ -117,7 +117,7 @@ export function computeWeddingCountdown(nowMs: number, dateIso: string): Wedding
       phase: 'upcoming',
       statusBadge: 'Counting Down',
       heading: 'Until we say I do',
-      subtitle: 'Saturday, December 5, 2026 · Ceremony at 10:00 AM',
+      subtitle: 'Monday, October 18, 2027 · Ceremony at 2:00 PM',
       showTimer: true,
       showDays: true,
       isLive: false,
@@ -134,7 +134,7 @@ export function computeWeddingCountdown(nowMs: number, dateIso: string): Wedding
       phase: 'ceremony',
       statusBadge: 'This Is the Day · Ceremony in Progress',
       heading: 'This Is the Day',
-      subtitle: 'Nuestra Señora delos Remedios Parish · San Pablo City',
+      subtitle: 'Our Lady of Lourdes Parish Church · Tagaytay City',
       showTimer: false,
       showDays: false,
       isLive: true,
@@ -144,7 +144,7 @@ export function computeWeddingCountdown(nowMs: number, dateIso: string): Wedding
       seconds: 0,
       afterTitle: 'The Ceremony Has Begun',
       afterLead:
-        "Edward & Rowie are exchanging their vows. Reception lunch will follow at Don Alberto's Pavilion.",
+        'Gabriel & Camille are exchanging their vows. Dinner reception will follow at Villa Ibarra Tagaytay.',
       afterCtaLabel: 'View day schedule',
       afterCtaSection: 'day',
       passed: true,
@@ -156,7 +156,7 @@ export function computeWeddingCountdown(nowMs: number, dateIso: string): Wedding
       phase: 'reception',
       statusBadge: 'This Is the Day · Reception',
       heading: 'Just Married',
-      subtitle: "Don Alberto's Pavilion · San Pablo City",
+      subtitle: 'Villa Ibarra Tagaytay · Tagaytay City',
       showTimer: false,
       showDays: false,
       isLive: true,
@@ -166,7 +166,7 @@ export function computeWeddingCountdown(nowMs: number, dateIso: string): Wedding
       seconds: 0,
       afterTitle: 'Celebrating Together',
       afterLead:
-        "Thank you for witnessing our vows. Join us as we celebrate over lunch at Don Alberto's Pavilion.",
+        'Thank you for witnessing our vows. Join us as we celebrate over dinner at Villa Ibarra Tagaytay.',
       afterCtaLabel: 'View reception venue',
       afterCtaSection: 'venue',
       passed: true,
@@ -177,7 +177,7 @@ export function computeWeddingCountdown(nowMs: number, dateIso: string): Wedding
     phase: 'married',
     statusBadge: 'Forever Begins',
     heading: 'Happily Married',
-    subtitle: 'December 5, 2026',
+    subtitle: 'October 18, 2027',
     showTimer: false,
     showDays: false,
     isLive: false,

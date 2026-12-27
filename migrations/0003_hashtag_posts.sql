@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS hashtag_post (
   post_type TEXT NOT NULL DEFAULT 'post', -- 'post' | 'video' | 'reel'
   author_name TEXT,
   caption TEXT,
-  hashtag TEXT NOT NULL DEFAULT '#EDWARDmazingDayWithROWIE',
+  hashtag TEXT NOT NULL DEFAULT '#GABfoundHisCAMILLE',
   date_added TEXT NOT NULL
 );
 

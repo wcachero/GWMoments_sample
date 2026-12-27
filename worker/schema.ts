@@ -84,7 +84,7 @@ export async function ensureSchema(env: Env): Promise<void> {
           post_type TEXT NOT NULL DEFAULT 'post',
           author_name TEXT,
           caption TEXT,
-          hashtag TEXT NOT NULL DEFAULT '#EDWARDmazingDayWithROWIE',
+          hashtag TEXT NOT NULL DEFAULT '#GABfoundHisCAMILLE',
           date_added TEXT NOT NULL
         )
       `),

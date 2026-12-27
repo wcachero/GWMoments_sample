@@ -921,7 +921,7 @@ export class WeddingInvitation {
     window.scrollTo({ top: this.rsvpNoticeScrollY, left: 0, behavior: 'auto' });
   }
 
-  /** QR with a compact E&R monogram drawn in the centre (high error correction). */
+  /** QR with a compact couple monogram drawn in the centre (high error correction). */
   private async buildBrandedQrDataUrl(url: string): Promise<string> {
     if (document.fonts?.ready) {
       await document.fonts.ready;
@@ -969,7 +969,7 @@ export class WeddingInvitation {
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#0e3d32';
         ctx.font = '700 36px Cinzel, Georgia, serif';
-        ctx.fillText('E & R', cx, cy + 1);
+        ctx.fillText(this.wedding.monogram, cx, cy + 1);
 
         resolve(canvas.toDataURL('image/png'));
       };
@@ -997,8 +997,8 @@ export class WeddingInvitation {
   /** True while the themed QR card PNG is being composed for download. */
   protected readonly qrDownloading = signal(false);
 
-  private static readonly INVITATION_PDF_URL = 'edward-and-rowie-wedding-invitation.pdf';
-  private static readonly INVITATION_PDF_FILENAME = 'edward-and-rowie-wedding-invitation.pdf';
+  private static readonly INVITATION_PDF_URL = 'gabriel-and-camille-wedding-invitation.pdf';
+  private static readonly INVITATION_PDF_FILENAME = 'gabriel-and-camille-wedding-invitation.pdf';
 
   /** True while the invitation PDF is being prepared for download/share. */
   protected readonly inviteDownloading = signal(false);
@@ -1006,7 +1006,7 @@ export class WeddingInvitation {
   /** Preview shown when in-app browsers (Messenger, etc.) block direct downloads. */
   protected readonly invitePreviewUrl = signal<string | null>(null);
   protected readonly invitePreviewBlobUrl = signal<string | null>(null);
-  protected readonly invitePreviewFilename = signal('edward-and-rowie-wedding-invitation.pdf');
+  protected readonly invitePreviewFilename = signal('gabriel-and-camille-wedding-invitation.pdf');
   protected readonly invitePreviewIsPdf = computed(() =>
     this.invitePreviewFilename().toLowerCase().endsWith('.pdf'),
   );

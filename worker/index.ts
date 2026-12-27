@@ -623,8 +623,8 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
 
       const authorName = (body?.authorName || '').trim().slice(0, 120) || null;
       const caption = (body?.caption || '').trim().slice(0, 400) || null;
-      const rawTag = (body?.hashtag || '#EDWARDmazingDayWithROWIE').trim().slice(0, 80);
-      const hashtag = rawTag ? (rawTag.startsWith('#') ? rawTag : `#${rawTag}`) : '#EDWARDmazingDayWithROWIE';
+      const rawTag = (body?.hashtag || '#GABfoundHisCAMILLE').trim().slice(0, 80);
+      const hashtag = rawTag ? (rawTag.startsWith('#') ? rawTag : `#${rawTag}`) : '#GABfoundHisCAMILLE';
       const ts = nowIso();
 
       const result = await env.DB.prepare(

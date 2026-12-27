@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, output } from '@angular/core';
+import { WEDDING } from '../../data/wedding';
 
 /**
  * Stage 1 — the sealed envelope.
- * An emerald envelope with a gold wax seal and the ER monogram.
+ * An emerald envelope with a gold wax seal and the couple monogram.
  * Emits `open` when the user taps / activates it.
  */
 @Component({
@@ -43,12 +44,12 @@ import { ChangeDetectionStrategy, Component, output } from '@angular/core';
           <path d="M14 52 Q14 46 26 46 L474 46 Q486 46 486 52 L250 214 Z" fill="url(#sealedFlap)" stroke="#c9a227" stroke-width="1.5" />
           <path d="M14 52 L250 214 L486 52" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity="0.8" />
 
-          <!-- Gold wax seal with ER monogram -->
+          <!-- Gold wax seal with couple monogram -->
           <g transform="translate(250 208)">
             <circle r="58" fill="url(#sealFill)" stroke="#e8d5a0" stroke-width="2.2" />
             <circle r="51" fill="none" stroke="#f3e9c8" stroke-width="1.4" opacity="0.9" />
             <text text-anchor="middle" font-family="'Great Vibes', cursive" fill="#0e3d32">
-              <tspan x="0" y="10" font-size="36">E &amp; R</tspan>
+              <tspan x="0" y="10" font-size="36">{{ monogram }}</tspan>
             </text>
           </g>
         </svg>
@@ -58,5 +59,6 @@ import { ChangeDetectionStrategy, Component, output } from '@angular/core';
   styleUrl: './sealed-envelope.scss',
 })
 export class SealedEnvelope {
+  protected readonly monogram = WEDDING.monogram;
   readonly open = output<void>();
 }
